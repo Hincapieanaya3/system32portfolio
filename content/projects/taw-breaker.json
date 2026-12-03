@@ -5,20 +5,21 @@
   "title": "TAW BREAKER",
   "year": "2026",
   "role": {
-    "es": "Technical Artist — Unity (VFX, Shaders & Lighting)",
-    "en": "Technical Artist — Unity (VFX, Shaders & Lighting)"
+    "es": "Technical Artist — Unity 6 / URP 17 (Anti Life Studios)",
+    "en": "Technical Artist — Unity 6 / URP 17 (Anti Life Studios)"
   },
   "tools": [
-    "Unity",
-    "HLSL / Shader Graph",
-    "C# VFX Scripting",
-    "Post-Processing HDR"
+    "Unity 6.3 (URP 17 Forward+)",
+    "C# Editor Tools & VFX",
+    "HDR Lighting & Post-Processing",
+    "Shader PropertyBlocks"
   ],
   "summary": {
-    "es": "Videojuego competitivo de canicas elementales en Unity. Responsable de la atmósfera e iluminación del templo, sistema de partículas y trails elementales (Fuego, Agua, Planta), portal SwapStation y manipulación dinámica en C# del shader GlassMarble con destellos HDR en colisiones.",
-    "en": "Competitive elemental marble arena game in Unity. Responsible for temple lighting & post-processing, elemental trails and impact VFX (Fire, Water, Plant), SwapStation vortex portal, and dynamic C# manipulation of the GlassMarble shader for HDR collision damage flashes."
+    "es": "Arena competitiva táctica de canicas elementales en Unity 6 (URP 17.3 Forward+) desarrollada por Anti Life Studios para Steam. Como Technical Artist lideré la integración base del escenario, iluminación nocturna de la fase Alfa (Moonlight, Trilight y antorchas dinámicas), fuego estilizado, anillo de piedras flotantes (FloatingRock.cs), herramientas de Editor en C# y sistemas que permanecieron hasta la build final de Steam: el mar de nubes (MarDeNubes), la cámara cinemática introductoria (CinematicCameraIntro.cs), el portal SwapStation, el material base de partículas elementales y los overrides dinámicos de daño.",
+    "en": "Competitive tactical elemental marble arena built in Unity 6 (URP 17.3 Forward+) by Anti Life Studios for Steam. As Technical Artist, I led base arena integration, Alpha nighttime lighting (Moonlight, Trilight, dynamic torches), stylized fire VFX, floating elemental rock staging (FloatingRock.cs), custom C# Editor tools, and production systems carried through to the final Steam release: the floating-island cloud sea (MarDeNubes), intro cinematic camera (CinematicCameraIntro.cs), SwapStation portal, elemental particle materials, and runtime damage-flash overrides."
   },
-  "poster": "media/taw-breaker/lighting.jpg",
+  "poster": "media/taw-breaker/final/hero-final.jpg",
+  "steamUrl": "https://store.steampowered.com/app/5333920/Taw_Breaker/",
   "preview": "",
   "color": "",
   "nodeType": "",
@@ -37,68 +38,123 @@
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/lighting.jpg",
-      "poster": "media/taw-breaker/lighting.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/final/hero-final.jpg",
+      "poster": "media/taw-breaker/final/hero-final.jpg",
+      "w": 2560,
+      "h": 1440,
       "caption": {
-        "es": "Iluminación Nocturna & Post-Processing HDR",
-        "en": "Night Temple Lighting & HDR Post-Processing"
+        "es": "Build Final Steam — Santuario Flotante (FinalTemple, 16 Faroles HDR, Portal y MarDeNubes)",
+        "en": "Final Steam Build — Floating Shrine (FinalTemple, 16 HDR Lanterns, Portal & MarDeNubes)"
       }
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/particles.jpg",
-      "poster": "media/taw-breaker/particles.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/final/gameplay-orbit-final.jpg",
+      "poster": "media/taw-breaker/final/gameplay-orbit-final.jpg",
+      "w": 2560,
+      "h": 1440,
       "caption": {
-        "es": "Partículas de Impacto Elemental",
-        "en": "Elemental Collision Particle System"
+        "es": "Build Final Steam — Duelo Orbital (P1 Fuego, Muros Shoji y Portal SwapStation)",
+        "en": "Final Steam Build — Orbit Duel Framing (P1 Fire, Shoji Walls & SwapStation Portal)"
       }
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/shaders.jpg",
-      "poster": "media/taw-breaker/shaders.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/final/gameplay-hud-final.jpg",
+      "poster": "media/taw-breaker/final/gameplay-hud-final.jpg",
+      "w": 1920,
+      "h": 1080,
       "caption": {
-        "es": "Shader GlassMarble — Damage Flash HDR",
-        "en": "GlassMarble Shader — Dynamic HDR Flash"
+        "es": "Build Final Steam — Vista General con Interfaz HUD y Decoraciones Flotantes",
+        "en": "Final Steam Build — Overview with Final Match HUD & Floating Shrine Props"
       }
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/portal.jpg",
-      "poster": "media/taw-breaker/portal.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/final/wire-top-shaded-final.jpg",
+      "poster": "media/taw-breaker/final/wire-top-shaded-final.jpg",
+      "w": 2560,
+      "h": 1440,
       "caption": {
-        "es": "Swap Station — Vórtice Portal Radial",
-        "en": "Swap Station — Radial Vortex Portal"
+        "es": "Build Final Steam — Topología Cenital (59,950 Tris Escena Total · 49 Renderers)",
+        "en": "Final Steam Build — Top-Down Topology (59,950 Tris Full Scene · 49 Renderers)"
       }
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/entorno.jpg",
-      "poster": "media/taw-breaker/entorno.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/final/emissive-final.jpg",
+      "poster": "media/taw-breaker/final/emissive-final.jpg",
+      "w": 1920,
+      "h": 1080,
       "caption": {
-        "es": "Integración del Templo & Skybox",
-        "en": "Temple Arena & Skybox Integration"
+        "es": "Build Final Steam — Aislamiento Emisivo HDR (Rejillas Shoji, Faroles y Trazo Láser)",
+        "en": "Final Steam Build — HDR Emissive Isolation (Shoji Grates, Lanterns & Aim Line)"
       }
     },
     {
       "type": "image",
-      "src": "media/taw-breaker/vfx.jpg",
-      "poster": "media/taw-breaker/vfx.jpg",
-      "w": 1600,
-      "h": 900,
+      "src": "media/taw-breaker/audit/hero-temple.jpg",
+      "poster": "media/taw-breaker/audit/hero-temple.jpg",
+      "w": 2560,
+      "h": 1440,
       "caption": {
-        "es": "Trails Elementales & VFXCollisionManager",
-        "en": "Elemental Trails & VFXCollisionManager"
+        "es": "Hito Alfa Nocturno — Iluminación Moonlight, Trilight, Antorchas y MarDeNubes",
+        "en": "Alpha Night Milestone — Moonlight, Trilight Ambient, Torches & MarDeNubes"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/taw-breaker/audit/wire-hero-pure.jpg",
+      "poster": "media/taw-breaker/audit/wire-hero-pure.jpg",
+      "w": 2560,
+      "h": 1440,
+      "caption": {
+        "es": "Hito Alfa — Topología Low-Poly del Templo (1,173 Triángulos · 1 Material PBR)",
+        "en": "Alpha Milestone — Low-Poly Temple Topology (1,173 Triangles · 1 PBR Material)"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/taw-breaker/audit/torch-03-bloom.jpg",
+      "poster": "media/taw-breaker/audit/torch-03-bloom.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": {
+        "es": "Hito Alfa — VFX de Antorcha Estilizada (Antorcha_Modelo + Fuego_Magico + Bloom)",
+        "en": "Alpha Milestone — Stylized Torch Fire VFX (Antorcha_Modelo + Fuego_Magico + Bloom)"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/taw-breaker/audit/rocks-ring.jpg",
+      "poster": "media/taw-breaker/audit/rocks-ring.jpg",
+      "w": 2560,
+      "h": 1440,
+      "caption": {
+        "es": "Hito Alfa — Anillo de 15 Piedras Elementales Flotantes (FloatingRock.cs)",
+        "en": "Alpha Milestone — 15-Instance Floating Elemental Rock Ring (FloatingRock.cs)"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/taw-breaker/audit/rock-fire.jpg",
+      "poster": "media/taw-breaker/audit/rock-fire.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": {
+        "es": "Piedra Elemental de Fuego — Runa Emisiva HDR (15.56) + Parallax",
+        "en": "Fire Elemental Rock — HDR Emissive Rune (15.56) + Parallax Mapping"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/taw-breaker/audit/rock-plant.jpg",
+      "poster": "media/taw-breaker/audit/rock-plant.jpg",
+      "w": 1920,
+      "h": 1080,
+      "caption": {
+        "es": "Piedra Elemental de Planta — Runa Emisiva HDR (21.36) + Parallax",
+        "en": "Plant Elemental Rock — HDR Emissive Rune (21.36) + Parallax Mapping"
       }
     }
   ],

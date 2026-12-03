@@ -39,7 +39,9 @@ export function renderProject(app, p) {
   <section class="p-text">
     <p class="p-summary" data-reveal>${tr(p.summary)}</p>
     <div class="p-body" data-reveal>
+      ${p.steamUrl ? `<a class="pill pill--fill" href="${p.steamUrl}" target="_blank" rel="noopener">${ico('external', 13)}${tr({ es: 'Ver en Steam', en: 'View on Steam' })}</a>` : ''}
       ${p.liveSet ? `<a class="pill pill--fill" href="${p.liveSet.url}" target="_blank" rel="noopener">${ico('play', 13)}${tr(p.liveSet.label)}</a>` : ''}
+      ${p.world === 'games' ? `<a class="p-ext mono" href="#/w/games/${p.id}" data-scramble><span class="scr">${tr({ es: 'Abrir desglose interactivo de Technical Art →', en: 'Open interactive Technical Art breakdown →' })}</span></a>` : ''}
       ${pm ? `<a class="p-ext mono" href="#/w/stage" data-scramble><span class="scr">${tr({ es: 'Ver en el escenario 3D del mundo 01 →', en: 'See it on the world 01 3D stage →' })}</span></a>` : ''}
     </div>
   </section>
