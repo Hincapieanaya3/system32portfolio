@@ -90,9 +90,9 @@ let first = true;
 
 function parse() {
   const h = location.hash.replace(/^#\/?/, '');
-  const [a, b] = h.split('/');
+  const [a, b, c] = h.split('/');
   if (a === 'p' && b) return { name: 'project', id: decodeURIComponent(b) };
-  if (a === 'w' && WORLD_VIEWS[b]) return { name: 'world', id: b };
+  if (a === 'w' && WORLD_VIEWS[b]) return { name: 'world', id: b, sub: c ? decodeURIComponent(c) : '' };
   if (a === 'contenidos' || a === 'indice') return { name: 'index' };
   if (a === 'cv') return { name: 'cv' };
   if (a === 'hub') return { name: 'hub' };
@@ -131,8 +131,9 @@ async function route(force = false) {
       view = p ? render(app, p) : renderHub(app);
       document.title = p ? `${p.title} — SYSTEM32` : 'SYSTEM32 — Sebastián Hincapié';
     } else if (r.name === 'world') {
-      view = render(app);
-      document.title = `${tr(worldOf(r.id).name)} — SYSTEM32`;
+      view = render(app, r.sub);
+      const subProj = r.sub ? projects.find((x) => x.id === r.sub) : null;
+      document.title = subProj ? `${subProj.title} — ${tr(worldOf(r.id).name)} — SYSTEM32` : `${tr(worldOf(r.id).name)} — SYSTEM32`;
     } else if (r.name === 'index') { view = renderIndex(app); document.title = `${t('index')} — SYSTEM32`; }
     else if (r.name === 'cv') { view = renderCV(app); document.title = `${t('cv')} — SYSTEM32`; }
     else if (r.name === 'hub') { view = renderHub(app); document.title = `${t('hub')} — SYSTEM32`; }

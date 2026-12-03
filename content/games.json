@@ -1,80 +1,330 @@
 {
+  "tawContributions": {
+    "items": [
+      {
+        "tag": "LIGHTING & URP",
+        "text": {
+          "es": "Iluminación nocturna Alfa (Moonlight, Trilight, 4 antorchas dinámicas), calibración de Bloom HDR / Volumes y auditoría de sombras (24 → 0 cubemap shadow maps en Steam).",
+          "en": "Alpha nighttime lighting (Moonlight, Trilight, 4 dynamic sconces), HDR Bloom / Volume tuning, and shadow atlas audit (24 → 0 cubemap shadow maps in Steam)."
+        }
+      },
+      {
+        "tag": "VFX & ATMOSPHERE",
+        "text": {
+          "es": "Mar de nubes flotante MarDeNubes (en build final de Steam), fuego estilizado Fuego_Magico, material base VFXParticleMaterial y filtrado de impactos (VFXCollisionManager.cs).",
+          "en": "Floating cloud sea MarDeNubes (shipped on Steam), stylized Fuego_Magico torch flames, VFXParticleMaterial, and combat impact filtering (VFXCollisionManager.cs)."
+        }
+      },
+      {
+        "tag": "C# EDITOR TOOLS",
+        "text": {
+          "es": "Automatización de integración PBR y escena (VisualsSetupTool, RetextureTemploTool, ApplyPortalTextureTool) y suite no destructiva de capturas 4K + telemetría en Unity 6 RenderGraph.",
+          "en": "PBR & scene automation tools (VisualsSetupTool, RetextureTemploTool, ApplyPortalTextureTool) plus non-destructive Unity 6 RenderGraph 4K capture & telemetry suite."
+        }
+      },
+      {
+        "tag": "RUNTIME SYSTEMS",
+        "text": {
+          "es": "CinematicCameraIntro.cs, portal SwapStation (PortalVisualEffects.cs), anillo flotante FloatingRock.cs y overrides sin allocs vía MaterialPropertyBlock (MarbleDamageFlash.cs).",
+          "en": "CinematicCameraIntro.cs, SwapStation portal (PortalVisualEffects.cs), procedural FloatingRock.cs ring, and zero-alloc MaterialPropertyBlock hit flashes (MarbleDamageFlash.cs)."
+        }
+      }
+    ],
+    "teamNote": {
+      "es": "Producción en equipo (Anti Life Studios): arquitectura FinalTemple integrada por sirmatthewvs; mallas/props WindChime, PaperCrane y piedras base por Angela Alvarez; shader base GlassMarble por AliceLoraine; perfil Post Processing Camilo y Steam SDK por Camilo Seguro.",
+      "en": "Team production (Anti Life Studios): FinalTemple architecture integrated by sirmatthewvs; WindChime, PaperCrane & base rock assets by Angela Alvarez; base GlassMarble shader by AliceLoraine; Post Processing Camilo profile & Steam SDK by Camilo Seguro."
+    }
+  },
+  "tawTelemetry": [
+    {
+      "label": "ENGINE & PIPELINE",
+      "value": {
+        "es": "Unity 6000.3.8f1 · URP 17.3 Forward+ · Color Lineal HDR · Steam",
+        "en": "Unity 6000.3.8f1 · URP 17.3 Forward+ · Linear HDR · Steam Build"
+      }
+    },
+    {
+      "label": "BATCHING & RENDERER",
+      "value": {
+        "es": "SRP Batcher + GPU Resident Drawer + SSAO Activo",
+        "en": "SRP Batcher + GPU Resident Drawer + Active SSAO"
+      }
+    },
+    {
+      "label": "ALPHA TEMPLE (v1)",
+      "value": {
+        "es": "1,173 Tris Templo (1 Mat PBR) · 12,459 Tris Escena · 24 Shadow Maps",
+        "en": "1,173 Tris Temple (1 PBR Mat) · 12,459 Scene Tris · 24 Shadow Maps"
+      }
+    },
+    {
+      "label": "FINAL STEAM BUILD",
+      "value": {
+        "es": "59,950 Tris / 57,442 Vértices · 49 Renderers · 14 Materiales (~189 MB Tex)",
+        "en": "59,950 Tris / 57,442 Verts · 49 Renderers · 14 Materials (~189 MB Tex)"
+      }
+    },
+    {
+      "label": "SHADOW OPTIMIZATION",
+      "value": {
+        "es": "24 → 0 Mapas Cúbicos Adicionales (Faroles Emisivos HDR + 6 Point Lights Sin Sombras)",
+        "en": "24 → 0 Additional Cubemap Shadow Maps (HDR Emissive Lanterns + 6 Non-Shadow Point Lights)"
+      }
+    },
+    {
+      "label": "SHIPPED SYSTEMS (TA)",
+      "value": {
+        "es": "MarDeNubes (300 Nubes) · Portal SwapStation · CinematicCameraIntro · VFXParticleMaterial",
+        "en": "MarDeNubes (300 Clouds) · SwapStation Portal · CinematicCameraIntro · VFXParticleMaterial"
+      }
+    }
+  ],
+  "tawLightingPasses": [
+    {
+      "id": "ambient",
+      "short": { "es": "01 · Trilight", "en": "01 · Trilight" },
+      "image": "media/taw-breaker/audit/light-01-ambient.jpg",
+      "caption": {
+        "es": "Pase 01 (Alfa) — Luz ambiental Trilight (Cielo 0.30/0.40/0.60 · Ecuador 0.20/0.30/0.40 · Suelo 0.10/0.10/0.15) preservando volumen sin luces directas.",
+        "en": "Pass 01 (Alpha) — Trilight ambient fill (Sky 0.30/0.40/0.60 · Equator 0.20/0.30/0.40 · Ground 0.10/0.10/0.15) preserving shadow volume with direct lights disabled."
+      }
+    },
+    {
+      "id": "moonlight",
+      "short": { "es": "02 · + Moonlight", "en": "02 · + Moonlight" },
+      "image": "media/taw-breaker/audit/light-02-moonlight.jpg",
+      "caption": {
+        "es": "Pase 02 (Alfa) — Adición de luz direccional Moonlight (intensidad 0.5, tono azulado frío) definiendo los anillos concéntricos de la arena.",
+        "en": "Pass 02 (Alpha) — Directional Moonlight key light (0.5 intensity, cool blue tint) establishing architectural relief and readable arena rings."
+      }
+    },
+    {
+      "id": "torches",
+      "short": { "es": "03 · + Point Lights", "en": "03 · + Point Lights" },
+      "image": "media/taw-breaker/audit/light-03-torches.jpg",
+      "caption": {
+        "es": "Pase 03 (Alfa) — Cuatro luces puntuales cálidas en los pilares (intensidad 6, rango 50, Soft Shadows) generando contraste cálido/frío.",
+        "en": "Pass 03 (Alpha) — Four warm dynamic Point Lights on the outer pillars (intensity 6, range 50, Soft Shadows) adding warm-vs-cool rim contrast."
+      }
+    },
+    {
+      "id": "vfx",
+      "short": { "es": "04 · + VFX & Nubes", "en": "04 · + VFX & Clouds" },
+      "image": "media/taw-breaker/audit/light-04-vfx-nopp.jpg",
+      "caption": {
+        "es": "Pase 04 (Alfa) — Sistemas de partículas Fuego_Magico en las 4 antorchas y capa inferior MarDeNubes antes de aplicar Post-Processing.",
+        "en": "Pass 04 (Alpha) — Stylized Fuego_Magico torch flames and MarDeNubes floating-island cloud sea active prior to Post-Processing."
+      }
+    },
+    {
+      "id": "beauty",
+      "short": { "es": "05 · Alfa HDR Final", "en": "05 · Alpha HDR Final" },
+      "image": "media/taw-breaker/audit/light-05-beauty.jpg",
+      "caption": {
+        "es": "Pase 05 (Alfa) — Composición nocturna completa con pila de Volúmenes URP (Bloom HDR, Color Adjustments, Vignette y SSAO).",
+        "en": "Pass 05 (Alpha) — Complete nocturnal Alpha composite with URP Volume stack (HDR Bloom, Color Adjustments, Vignette, and SSAO)."
+      }
+    },
+    {
+      "id": "steam-final",
+      "short": { "es": "06 · Build Final Steam", "en": "06 · Final Steam Build" },
+      "image": "media/taw-breaker/final/hero-final.jpg",
+      "caption": {
+        "es": "Evolución Final (Steam / Anti Life Studios) — Santuario FinalTemple con 16 faroles emisivos HDR, rejillas Shoji, decoraciones flotantes y los sistemas MarDeNubes y SwapStation integrados.",
+        "en": "Final Evolution (Steam / Anti Life Studios) — FinalTemple shrine with 16 HDR emissive lanterns, Shoji floor grates, floating props, and integrated MarDeNubes & SwapStation systems."
+      }
+    }
+  ],
+  "tawComparisons": [
+    {
+      "id": "alpha-vs-final",
+      "label": { "es": "Build Final Steam ↔ Hito Alfa", "en": "Final Steam Build ↔ Alpha Milestone" },
+      "before": "media/taw-breaker/final/hero-final.jpg",
+      "after": "media/taw-breaker/audit/hero-temple.jpg",
+      "caption": {
+        "es": "Mismo ángulo de cámara bloqueado mostrando la evolución desde el Hito Alfa Nocturno (1,173 tris) hasta el Santuario Final de Steam (59,950 tris, 0 shadow maps adicionales).",
+        "en": "Exact locked camera showing production evolution from the Night Temple Alpha (1,173 tris) to the Final Steam Shrine (59,950 tris, 0 additional shadow maps)."
+      }
+    },
+    {
+      "id": "final-wire",
+      "label": { "es": "Final Beauty ↔ Wireframe", "en": "Final Beauty ↔ Wireframe" },
+      "before": "media/taw-breaker/final/hero-final.jpg",
+      "after": "media/taw-breaker/final/wire-hero-pure-final.jpg",
+      "caption": {
+        "es": "Santuario Final de Steam sombreado vs. topología pura wireframe (59,950 triángulos incluyendo 16 faroles, cuerdas, WindChimes y grullas de papel).",
+        "en": "Final Steam Shrine beauty render vs. pure wireframe topology (59,950 triangles including 16 lanterns, hanging ropes, WindChimes, and paper cranes)."
+      }
+    },
+    {
+      "id": "final-bloom",
+      "label": { "es": "Final Bloom HDR ON ↔ OFF", "en": "Final HDR Bloom ON ↔ OFF" },
+      "before": "media/taw-breaker/final/bloom-on-final.jpg",
+      "after": "media/taw-breaker/final/bloom-off-final.jpg",
+      "caption": {
+        "es": "Comparativa directa de Bloom HDR en la build final de Steam sobre las rejillas Shoji emisivas (_EmissionColor 4), faroles y cielo estrellado.",
+        "en": "Direct HDR Bloom comparison in the final Steam build across emissive Shoji floor grates (_EmissionColor 4), lanterns, and starfield skybox."
+      }
+    },
+    {
+      "id": "final-emissive",
+      "label": { "es": "Final Iluminado ↔ Emisivo", "en": "Final Lit ↔ Emissive Only" },
+      "before": "media/taw-breaker/final/bloom-on-final.jpg",
+      "after": "media/taw-breaker/final/emissive-final.jpg",
+      "caption": {
+        "es": "Escena final completa vs. aislamiento exclusivo de canales emisivos HDR (rejillas del suelo, faroles y trayectoria láser sobre negro absoluto).",
+        "en": "Full final lit shrine vs. pure isolation of HDR emissive surfaces (floor grates, lanterns, and aim laser against pitch black)."
+      }
+    },
+    {
+      "id": "wire-hero",
+      "label": { "es": "Alfa Beauty ↔ Wireframe", "en": "Alpha Beauty ↔ Wireframe" },
+      "before": "media/taw-breaker/audit/hero-temple.jpg",
+      "after": "media/taw-breaker/audit/wire-hero-pure.jpg",
+      "caption": {
+        "es": "Hito Alfa nocturno vs. topología low-poly original del Templo (1,173 triángulos en 5 submeshes con 1 único material PBR).",
+        "en": "Nighttime Alpha render vs. original low-poly Temple topology (1,173 triangles across 5 submeshes sharing 1 PBR material)."
+      }
+    },
+    {
+      "id": "fog",
+      "label": { "es": "Niebla & Nubes ON ↔ OFF", "en": "Cloud Sea & Fog ON ↔ OFF" },
+      "before": "media/taw-breaker/audit/fog-03-exp2.jpg",
+      "after": "media/taw-breaker/audit/fog-01-disabled.jpg",
+      "caption": {
+        "es": "Comparativa de profundidad espacial: MarDeNubes + niebla exponencial cuadrática activa vs. escenario sin niebla.",
+        "en": "Spatial depth comparison: MarDeNubes cloud sea + ExponentialSquared fog enabled vs. all fog systems disabled."
+      }
+    }
+  ],
   "tawDevlogs": [
     {
-      "id": "devlog-1",
+      "id": "devlog-0",
       "num": "01",
-      "image": "media/taw-breaker/lighting.jpg",
-      "extraImage": "media/taw-breaker/entorno.jpg",
+      "image": "media/taw-breaker/final/hero-final.jpg",
+      "extraImage": "media/taw-breaker/final/wire-top-pure-final.jpg",
       "title": {
-        "es": "Iluminación del Templo y Post-Processing HDR",
-        "en": "Temple Lighting & HDR Post-Processing"
+        "es": "Evolución a Build Final de Steam y Optimización de Sombras (Anti Life Studios)",
+        "en": "Final Steam Build Evolution & Shadow Atlas Optimization (Anti Life Studios)"
       },
       "body": {
-        "es": "Consolidación de la atmósfera nocturna del Templo mediante antorchas 3D con luces puntuales dinámicas, fuego estilizado, una tenue luz direccional Moonlight, luz ambiental Trilight para conservar volumen en sombras y calibración de Bloom HDR sobre el Skybox nocturno.",
-        "en": "Consolidated the nocturnal Temple atmosphere with 3D torches, dynamic point lights, stylized fire particles, subtle Moonlight directional light, Trilight ambient fill to preserve shadow volume, and calibrated HDR Bloom against the night Skybox."
+        "es": "Transición desde el Hito Alfa hasta la versión publicada de Steam (Anti Life Studios), donde se conservaron en producción el mar de nubes flotante (MarDeNubes), la cámara cinemática introductoria (CinematicCameraIntro.cs), el portal SwapStation, el material base de partículas elementales y los overrides de impacto. El reemplazo de las 4 luces puntuales con sombras suaves por faroles emisivos HDR (_EmissionColor 4) redujo de 24 a 0 los shadow maps cúbicos adicionales en el atlas 2048². (Arquitectura FinalTemple integrada por sirmatthewvs; decoraciones WindChime/PaperCrane por Angela Alvarez; perfil Post Processing Camilo y Steam SDK por Camilo Seguro).",
+        "en": "Production transition from the Alpha milestone to the shipped Steam release (Anti Life Studios), retaining the floating cloud sea (MarDeNubes), intro cinematic camera (CinematicCameraIntro.cs), SwapStation portal, elemental particle material, and damage-flash foundations. Replacing the 4 soft-shadow pillar point lights with HDR emissive lanterns (_EmissionColor 4) reduced additional cubemap shadow maps from 24 to 0 inside the 2048² atlas. (FinalTemple integrated by sirmatthewvs; WindChime/PaperCrane props by Angela Alvarez; Post Processing Camilo & Steam SDK by Camilo Seguro)."
       },
       "bullets": {
         "es": [
-          "Integración de antorchas 3D escaladas a la arquitectura del nivel.",
-          "Luces puntuales dinámicas + Moonlight direccional + Trilight ambiente.",
-          "Perfil de Post-Processing Bloom calibrado para materiales HDR emisivos."
+          "Reducción de 24 a 0 shadow maps puntuales adicionales en atlas 2048² mediante emisión HDR y 6 luces puntuales sin sombras en canicas.",
+          "Sistemas propios activos en la build final: MarDeNubes, CinematicCameraIntro.cs, Portal SwapStation, VFXParticleMaterial y MarbleDamageFlash.cs.",
+          "Auditoría y automatización de capturas 4K en Unity 6 / URP 17 (RenderGraph + Forward+) cubriendo tanto la fase Alfa como la build final."
         ],
         "en": [
-          "3D torch models integrated and scaled to temple level architecture.",
-          "Dynamic point lights + directional Moonlight + Trilight ambient balance.",
-          "HDR Bloom Post-Processing profile tuned for emissive game elements."
+          "Reduced additional punctual shadow maps from 24 to 0 in the 2048² atlas via HDR emissive lanterns and 6 non-shadow marble lights.",
+          "Own production systems retained in final Steam build: MarDeNubes, CinematicCameraIntro.cs, SwapStation Portal, VFXParticleMaterial, and MarbleDamageFlash.cs.",
+          "Authored non-destructive 4K Unity 6 / URP 17 (RenderGraph + Forward+) capture & telemetry automation covering both Alpha and Final builds."
+        ]
+      }
+    },
+    {
+      "id": "devlog-1",
+      "num": "02",
+      "image": "media/taw-breaker/audit/wire-hero-shaded.jpg",
+      "extraImage": "media/taw-breaker/audit/wire-top-pure.jpg",
+      "title": {
+        "es": "Integración Arquitectónica del Templo, Retexturizado PBR y Optimización",
+        "en": "Temple Architecture Integration, PBR Retexturing & Mesh Optimization"
+      },
+      "body": {
+        "es": "Integración en Unity 6 (URP 17 Forward+) de los 5 submeshes modulares del Templo Alfa unificados bajo un único material PBR (TemploMaterial) compatible con SRP Batcher y GPU Resident Drawer, manteniendo toda la estructura arquitectónica en 1,173 triángulos y desarrollando herramientas de Editor en C# para automatizar la asignación de mapas Albedo, Normal y MetallicSmoothness.",
+        "en": "Integrated the 5 modular Alpha Temple submeshes into Unity 6 (URP 17 Forward+) unified under a single SRP Batcher-compatible PBR material (TemploMaterial), keeping the entire architectural footprint to 1,173 triangles and authoring custom C# Editor tools to automate Albedo, Normal, and MetallicSmoothness setup."
+      },
+      "bullets": {
+        "es": [
+          "1,173 triángulos (1,342 vértices) en toda la arquitectura Alfa con un solo material PBR compartido.",
+          "Desarrollo de RetextureTemploTool.cs y ApplyPortalTextureTool.cs para automatizar importación de normales y materiales en el Editor.",
+          "Flujo no destructivo de exportación 4K y wireframe compatible con RenderGraph en Unity 6."
+        ],
+        "en": [
+          "1,173 triangles (1,342 vertices) across the entire Alpha Temple structure sharing 1 PBR material.",
+          "Authored RetextureTemploTool.cs & ApplyPortalTextureTool.cs to automate normal-map import settings and material assignment.",
+          "Non-destructive Unity 6 RenderGraph-safe 4K wireframe and telemetry capture workflow."
         ]
       }
     },
     {
       "id": "devlog-2",
-      "num": "02",
-      "image": "media/taw-breaker/particles.jpg",
-      "extraImage": "media/taw-breaker/portal.jpg",
+      "num": "03",
+      "image": "media/taw-breaker/audit/hero-temple.jpg",
+      "extraImage": "media/taw-breaker/audit/torch-03-bloom.jpg",
       "title": {
-        "es": "Partículas Elementales, Trails y Portal SwapStation",
-        "en": "Elemental Particles, Trails & SwapStation Portal"
+        "es": "Iluminación Nocturna, Antorchas VFX y Mar de Nubes",
+        "en": "Nighttime Lighting, Stylized Torch VFX & Floating Cloud Sea"
       },
       "body": {
-        "es": "Estandarización de auras y trails elementales (Fuego, Agua y Planta) en las 6 canicas de ambos jugadores, prefabs de impacto HDR dedicados, lógica en VFXCollisionManager.cs filtrando fricción con el suelo y vórtice radial Rojo→Azul en la SwapStation.",
-        "en": "Standardized elemental trails and auras (Fire, Water, Plant) across all 6 player marbles, dedicated HDR hit prefabs, ground-friction filtering in VFXCollisionManager.cs, and a rotating Red→Blue radial vortex for the SwapStation portal."
+        "es": "Reestructuración integral de la atmósfera nocturna combinando el Skybox panorámico con una luz direccional Moonlight para preservar legibilidad táctica en la arena, iluminación ambiental Trilight de tres bandas, 4 antorchas con luces puntuales dinámicas y fuego estilizado (Fuego_Magico), más el sistema MarDeNubes en la base para acentuar la sensación de templo flotante.",
+        "en": "Restructured the nocturnal arena atmosphere combining a panoramic Skybox with a cool Moonlight directional key, three-band Trilight ambient fill, 4 pillar sconces with warm Point Lights and stylized Fuego_Magico flames, plus the MarDeNubes cloud layer below the base to sell the floating-temple silhouette."
       },
       "bullets": {
         "es": [
-          "Trails y ParticleSystems estandarizados para Fuego, Agua y Planta.",
-          "Prefabs de impacto con paletas HDR de alta intensidad por elemento.",
-          "VFXCollisionManager.cs disparando VFX estrictamente en impactos tácticos."
+          "Equilibrio frío/cálido entre Moonlight direccional (0.5), ambiente Trilight y 4 Point Lights cálidas en los pilares.",
+          "Integración de Antorcha_Modelo + sistema de partículas Fuego_Magico y herramienta VisualsSetupTool.cs.",
+          "Implementación de MarDeNubes (CloudMaterial transparente) bajo la plataforma, conservado hasta la build final de Steam."
         ],
         "en": [
-          "Standardized TrailRenderers & ParticleSystems for Fire, Water, and Plant.",
-          "High-intensity elemental HDR collision impact prefabs.",
-          "VFXCollisionManager.cs filtering floor friction to fire only on tactical hits."
+          "Cool-vs-warm lighting hierarchy pairing directional Moonlight (0.5) and Trilight ambient against 4 warm pillar Point Lights.",
+          "Integrated Antorcha_Modelo sconces with stylized Fuego_Magico particle plumes and VisualsSetupTool.cs scaffolding.",
+          "Built the MarDeNubes particle cloud layer underneath the arena, carried through to the final Steam release."
         ]
       }
     },
     {
       "id": "devlog-3",
-      "num": "03",
-      "image": "media/taw-breaker/shaders.jpg",
-      "extraImage": "media/taw-breaker/vfx.jpg",
+      "num": "04",
+      "image": "media/taw-breaker/audit/rocks-ring.jpg",
+      "extraImage": "media/taw-breaker/audit/rock-fire.jpg",
       "title": {
-        "es": "Manipulación Dinámica de Shaders en Colisiones (GlassMarble)",
-        "en": "Dynamic Runtime Shader Manipulation (GlassMarble)"
+        "es": "Anillo de Piedras Elementales, Animación Procedural y Post-Processing HDR",
+        "en": "Elemental Rocks Ring Staging, Procedural Motion & HDR Post-Processing"
       },
       "body": {
-        "es": "Sistema de Damage Flash en tiempo de ejecución accediendo directamente por código a las propiedades del shader GlassMarble (_Tint, _RimColor, _SkyTop) para inyectar destellos HDR absolutos e idénticos al impactar y restaurar el material sin afectar el rendimiento.",
-        "en": "Runtime Damage Flash system programmatically overriding GlassMarble shader properties (_Tint, _RimColor, _SkyTop) with absolute HDR bursts on impact, then cleanly restoring original material states with zero frame drops."
+        "es": "Composición espacial alrededor del templo de 15 instancias flotantes de los tres elementos (Fuego, Agua y Planta), programación de FloatingRock.cs con desfase sinusoidal y rotación orgánica en tres ejes, y ajuste del perfil de cámara URP (Bloom HDR, viñeta y contraste) para resaltar las runas emisivas sobre el cielo nocturno. (Malla base y texturas de piedras por Angela Alvarez).",
+        "en": "Spatial staging around the Temple perimeter of 15 floating elemental rock instances (Fire, Water, Plant), custom C# procedural sine-bobbing and 3-axis rotation via FloatingRock.cs, and URP Camera Volume tuning (HDR Bloom, vignette, contrast) to make the HDR runes read cleanly at night. (Base rock mesh & textures by Angela Alvarez)."
       },
       "bullets": {
         "es": [
-          "Sobreescritura en tiempo real de _Tint, _RimColor y _SkyTop vía C#.",
-          "Valores HDR absolutos para feedback idéntico independientemente del material base.",
-          "Corrutina de restauración suave del material tras cada colisión."
+          "Distribución perimetral de 15 rocas elementales con emisiones HDR (15.56 a 23.97) enmarcando las vistas de juego.",
+          "Script FloatingRock.cs con fase aleatoria por instancia para evitar sincronía artificial.",
+          "Calibración de Camera Profile y Global Post-Processing Profile en URP."
         ],
         "en": [
-          "Runtime C# override of _Tint, _RimColor, and _SkyTop shader channels.",
-          "Absolute HDR flash intensity guaranteeing consistent readability across marbles.",
-          "Lightweight restoration routine returning materials to base values smoothly."
+          "Perimeter ring layout of 15 elemental rocks with HDR emission (15.56–23.97) framing gameplay sightlines.",
+          "Authored FloatingRock.cs with randomized phase offsets for organic asynchronous levitation.",
+          "Calibrated URP Camera Profile and Global Post-Processing Volume overrides."
+        ]
+      }
+    },
+    {
+      "id": "devlog-4",
+      "num": "05",
+      "image": "media/taw-breaker/final/gameplay-orbit-final.jpg",
+      "extraImage": "media/taw-breaker/particles.jpg",
+      "title": {
+        "es": "Overrides Dinámicos de Shader en Colisiones y Feedback Elemental",
+        "en": "Dynamic Runtime Shader Overrides & Elemental Impact VFX"
+      },
+      "body": {
+        "es": "Estandarización del feedback visual de combate mediante VFXCollisionManager.cs (filtrando contactos con el suelo para disparar partículas HDR únicamente en choques tácticos), rotación continua del portal central (PortalVisualEffects.cs) y manipulación dinámica vía MaterialPropertyBlock de las propiedades de GlassMarble en MarbleDamageFlash.cs. (Shader base GlassMarble por AliceLoraine).",
+        "en": "Standardized combat visual feedback via VFXCollisionManager.cs (filtering floor normals so HDR hit bursts trigger strictly on tactical impacts), continuous SwapStation rotation (PortalVisualEffects.cs), and runtime MaterialPropertyBlock overrides on GlassMarble properties inside MarbleDamageFlash.cs. (Base GlassMarble shader by AliceLoraine)."
+      },
+      "bullets": {
+        "es": [
+          "Sobreescritura temporal en C# de _Glow, _Tint, _RimColor y _SkyTop mediante MaterialPropertyBlock sin instanciar materiales extra.",
+          "Filtro de normales de contacto (normal.y > 0.5) en VFXCollisionManager.cs eliminando spam de partículas al rodar.",
+          "Homogeneización de escala de auras entre jugadores y rotación visual aislada en SwapStation."
+        ],
+        "en": [
+          "Runtime MaterialPropertyBlock overrides on _Glow, _Tint, _RimColor, and _SkyTop with zero material-instance leaks.",
+          "Contact-normal filtering (normal.y > 0.5) in VFXCollisionManager.cs eliminating rolling particle spam.",
+          "Standardized elemental aura scales across players and decoupled visual rotation on the SwapStation portal."
         ]
       }
     }
