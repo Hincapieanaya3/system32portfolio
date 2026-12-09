@@ -10,13 +10,13 @@ const UTIL = [
   { id: 'noise', type: 'TOP', name: 'noise1', x: 0, y: 40 },
   { id: 'feedback', type: 'TOP', name: 'feedback1', x: 0, y: 72 },
 ];
-const LINKS = [['audio', 0], ['audio', 2], ['noise', 1], ['noise', 3], ['feedback', 4], ['feedback', 1]];
+const LINKS = [['audio', 0], ['audio', 2], ['noise', 1], ['noise', 3], ['feedback', 4], ['feedback', 5], ['feedback', 1]];
 
 export function renderVRWorld(app) {
   const w = worldOf('vr');
   const list = projectsOf('vr');
   let cur = 0;
-  const pos = [[22, 0], [22, 37], [47, 9], [47, 50], [22, 73]];
+  const pos = [[21, 0], [21, 34], [21, 68], [47, 4], [47, 38], [47, 72]];
 
   const el = document.createElement('div');
   el.className = 'world world--vr';
@@ -37,9 +37,18 @@ export function renderVRWorld(app) {
     </div>`).join('')}
     <div class="node node--out" data-id="out" style="left:74%;top:36%"><span class="node-h mono"><b>COMP</b>out1 → HMD</span><span class="node-viz mono out-flag">● LIVE</span><i class="port port--in"></i></div>
   </section>
-  <section class="hmd">
-    <div class="hmd-lenses"><canvas class="hmd-c" width="900" height="460"></canvas></div>
-    <p class="mono dim hmd-spec">${ico('vr', 12)}${t('headset')} · 6DOF · 90Hz · IPD 64mm</p>
+  <section class="hmd" data-mode="monitor">
+    <div class="hmd-lenses">
+      <canvas class="hmd-c" width="960" height="540"></canvas>
+      <span class="hmd-nose" aria-hidden="true"></span>
+    </div>
+    <div class="hmd-bar mono">
+      <p class="dim hmd-spec">${ico('vr', 12)}<span class="hmd-spec-txt">OUT1 · 16:9 · 60FPS · REAL-TIME</span></p>
+      <div class="seg hmd-modes" role="group" aria-label="Modo de visor">
+        <button type="button" data-hmode="monitor" class="on">${ico('pixelmap', 11)}OUT1 TD</button>
+        <button type="button" data-hmode="visor">${ico('vr', 11)}VR VISOR</button>
+      </div>
+    </div>
     <video class="hmd-src" muted loop playsinline crossorigin="anonymous"></video>
   </section>
   <article class="w-info">
@@ -105,36 +114,101 @@ export function renderVRWorld(app) {
   const nodeVids = [...el.querySelectorAll('.node-viz video')];
   nodeVids.forEach((v) => { v.src = v.dataset.src; v.play().catch(() => {}); });
 
-  // ---- visor estéreo: el mismo video en dos lentes con paralaje según el cursor
+  // ---- visor híbrido: Monitor 16:9 completo para TouchDesigner / Visor VR panorámico wide-FOV sin recortar
+  const hmdEl = el.querySelector('.hmd');
+  const specTxt = el.querySelector('.hmd-spec-txt');
+  const modeBtns = [...el.querySelectorAll('[data-hmode]')];
   const src = el.querySelector('.hmd-src');
   const cv = el.querySelector('.hmd-c');
   const ctx = cv.getContext('2d');
+  let hmdMode = 'monitor';
+  let userPinnedMode = false;
+
+  const setHmdMode = (mode, manual = false) => {
+    hmdMode = mode;
+    if (manual) userPinnedMode = true;
+    hmdEl.dataset.mode = mode;
+    modeBtns.forEach((b) => b.classList.toggle('on', b.dataset.hmode === mode));
+    specTxt.textContent = mode === 'visor'
+      ? `${t('headset')} · 6DOF · 90Hz · FOV 110°`
+      : 'OUT1 MONITOR · 16:9 · 60FPS · REAL-TIME';
+  };
+  modeBtns.forEach((b) => b.addEventListener('click', () => setHmdMode(b.dataset.hmode, true)));
+
   let raf, hx = 0, hy = 0;
   const loop = () => {
     raf = requestAnimationFrame(loop);
     hx += (mouse.nx - hx) * 0.08; hy += (mouse.ny - hy) * 0.08;
-    const W = cv.width, H = cv.height, r = H * 0.47;
-    ctx.fillStyle = '#020303'; ctx.fillRect(0, 0, W, H);
-    [W * 0.27, W * 0.73].forEach((cx, eye) => {
-      ctx.save();
-      ctx.beginPath(); ctx.ellipse(cx, H / 2, r * 0.98, r, 0, 0, Math.PI * 2); ctx.clip();
-      if (src.readyState >= 2) {
-        const vw = src.videoWidth, vh = src.videoHeight;
-        const s = (r * 2.5) / Math.min(vw, vh) * Math.max(1, vh / vw * 1.0);
+    const W = cv.width, H = cv.height;
+    ctx.fillStyle = '#030505'; ctx.fillRect(0, 0, W, H);
+
+    if (src.readyState >= 2) {
+      const vw = src.videoWidth || 16, vh = src.videoHeight || 9;
+      if (hmdMode === 'monitor') {
+        // Encuadre completo sin recortes (ideal para redes de TouchDesigner y video 16:9)
+        const s = Math.min(W / vw, H / vh);
         const dw = vw * s, dh = vh * s;
-        const par = (eye ? -1 : 1) * 6;
-        ctx.drawImage(src, cx - dw / 2 - hx * 40 + par, H / 2 - dh / 2 + hy * 30, dw, dh);
+        ctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        // Visor VR panorámico wide-FOV: mantiene encuadre completo con paralaje sutil 6DOF
+        const zoom = 1.05;
+        const s = Math.min(W / vw, H / vh) * zoom;
+        const dw = vw * s, dh = vh * s;
+        ctx.drawImage(src, (W - dw) / 2 - hx * 16, (H - dh) / 2 + hy * 10, dw, dh);
       }
-      const g = ctx.createRadialGradient(cx, H / 2, r * 0.55, cx, H / 2, r);
-      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.92)');
-      ctx.fillStyle = g; ctx.fillRect(cx - r, 0, r * 2, H);
-      // retícula del HUD
-      ctx.strokeStyle = 'rgba(77,245,193,.55)'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx + hx * 6, H / 2 - hy * 6, 10, 0, 7); ctx.moveTo(cx - 26, H / 2); ctx.lineTo(cx - 14, H / 2); ctx.moveTo(cx + 14, H / 2); ctx.lineTo(cx + 26, H / 2); ctx.stroke();
-      ctx.restore();
-    });
-    ctx.fillStyle = 'rgba(77,245,193,.8)'; ctx.font = '500 13px "IBM Plex Mono", monospace';
-    ctx.fillText(`YAW ${(hx * 45).toFixed(1)}°  PITCH ${(hy * 30).toFixed(1)}°`, 18, H - 16);
+    }
+
+    if (hmdMode === 'visor') {
+      // Óptica de gafas VR panorámicas (viñeteado suave en bordes + sutil reflejo dual + HUD 6DOF)
+      const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, W * 0.62);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(0.76, 'rgba(0,0,0,0.18)');
+      g.addColorStop(1, 'rgba(2,5,5,0.82)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      // Reflejo óptico sutil de lentes duales sin tapar contenido
+      ctx.strokeStyle = 'rgba(77,245,193,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(W * 0.3, H * 0.5, W * 0.25, H * 0.44, 0, 0, Math.PI * 2);
+      ctx.ellipse(W * 0.7, H * 0.5, W * 0.25, H * 0.44, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Retícula central 6DOF con paralaje
+      const rx = W / 2 + hx * 18, ry = H / 2 - hy * 12;
+      ctx.strokeStyle = 'rgba(77,245,193,0.58)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(rx, ry, 10, 0, Math.PI * 2);
+      ctx.moveTo(rx - 24, ry); ctx.lineTo(rx - 14, ry);
+      ctx.moveTo(rx + 14, ry); ctx.lineTo(rx + 24, ry);
+      ctx.moveTo(rx, ry - 20); ctx.lineTo(rx, ry - 14);
+      ctx.moveTo(rx, ry + 14); ctx.lineTo(rx, ry + 20);
+      ctx.stroke();
+
+      // Telemetría YAW / PITCH centrada dentro del borde superior curvo del visor
+      ctx.fillStyle = 'rgba(77,245,193,0.88)';
+      ctx.font = '500 12px "IBM Plex Mono", monospace';
+      ctx.fillText(`VR 6DOF · YAW ${(hx * 45).toFixed(1)}° · PITCH ${(hy * 30).toFixed(1)}°`, 62, 30);
+    } else {
+      // Encuadre técnico TouchDesigner OUT1 (esquinas [ ] discretas + estado LIVE)
+      const b = 18, m = 14;
+      ctx.strokeStyle = 'rgba(77,245,193,0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(m, m + b); ctx.lineTo(m, m); ctx.lineTo(m + b, m);
+      ctx.moveTo(W - m - b, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + b);
+      ctx.moveTo(m, H - m - b); ctx.lineTo(m, H - m); ctx.lineTo(m + b, H - m);
+      ctx.moveTo(W - m - b, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - b);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(4,9,8,0.72)';
+      ctx.fillRect(m + 8, m + 6, 152, 22);
+      ctx.fillStyle = 'rgba(77,245,193,0.92)';
+      ctx.font = '500 11px "IBM Plex Mono", monospace';
+      ctx.fillText('● OUT1 // TOP LIVE', m + 16, m + 21);
+    }
   };
   loop();
 
@@ -143,8 +217,12 @@ export function renderVRWorld(app) {
     const p = list[i];
     nodes.forEach((n) => n.classList.toggle('on', n.dataset.i === String(i)));
     src.src = asset(p.preview); src.play().catch(() => {});
+    if (!userPinnedMode) {
+      const isVR = /vr|tavern/i.test(`${p.id} ${p.nodeType || ''}`);
+      setHmdMode(isVR ? 'visor' : 'monitor', false);
+    }
     drawWires();
-    el.querySelector('.w-info-k').textContent = `VR NODE ${pad(i + 1)} / ${pad(list.length)} · ${p.year} · ${tr(p.role)}`;
+    el.querySelector('.w-info-k').textContent = `${(p.nodeType || 'NODE')} ${pad(i + 1)} / ${pad(list.length)} · ${p.year} · ${tr(p.role)}`;
     el.querySelector('.w-info-t').textContent = p.title;
     el.querySelector('.w-info-s').textContent = tr(p.summary);
     el.querySelector('.w-info-cta').innerHTML = `<a class="pill pill--fill" href="#/p/${p.id}">${ico('gallery', 13)}${t('openGallery')}${ico('arrow', 13)}</a>`;

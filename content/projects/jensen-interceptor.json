@@ -1,0 +1,151 @@
+{
+  "id": "jensen-interceptor",
+  "world": "stage",
+  "order": 0,
+  "title": "JENSEN INTERCEPTOR - LIVE VISUAL SET",
+  "year": "2026",
+  "role": {
+    "es": "Visuales Generativos & Operación Live VJ",
+    "en": "Generative Visuals & Live VJ Operation"
+  },
+  "tools": [
+    "TouchDesigner",
+    "Resolume Arena",
+    "Spout",
+    "After Effects",
+    "1920×1080 HD"
+  ],
+  "summary": {
+    "es": "Set visual en pantalla LED 16:9 (1920×1080) para Jensen Interceptor y Simo Dagga. Combina un motor generativo en TouchDesigner (Magazine FX con datamosh GLSL, blob tracking y salida Spout a Resolume) junto a loops tipográficos custom para los artistas.",
+    "en": "Full-HD 16:9 (1920×1080) LED stage visual package for Jensen Interceptor and Simo Dagga. Pairs a custom TouchDesigner generative engine (Magazine FX with GLSL datamosh, blob difference tracking & Spout output to Resolume) with bespoke kinetic artist typography loops."
+  },
+  "poster": "media/stages/jensen-interceptor/post_instagram_111.poster.jpg",
+  "preview": "media/stages/jensen-interceptor/post_instagram_111.mp4",
+  "w": 1280,
+  "h": 720,
+  "color": "#ff4a1c",
+  "nodeType": "",
+  "liveSet": null,
+  "gallery": [
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/post_instagram_111.mp4",
+      "poster": "media/stages/jensen-interceptor/post_instagram_111.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Post Animado 01 — Animedia Double-Page Spread + Blob Tracking (1920×1080)",
+        "en": "Animated Post 01 — Animedia Double-Page Spread + Blob Tracking (1920×1080)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/jensen_custom.mp4",
+      "poster": "media/stages/jensen-interceptor/jensen_custom.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Tipografía Cinética Custom — JENSEN INTERCEPTOR (1920×1080)",
+        "en": "Custom Kinetic Typography — JENSEN INTERCEPTOR (1920×1080)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/simodagga_custom.mp4",
+      "poster": "media/stages/jensen-interceptor/simodagga_custom.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Tipografía Cinética Custom — SIMO DAGGA (1920×1080)",
+        "en": "Custom Kinetic Typography — SIMO DAGGA (1920×1080)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/post_instagram_1.mp4",
+      "poster": "media/stages/jensen-interceptor/post_instagram_1.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Post Animado 02 — Manga B&W + Blob Difference Glitch (1920×1080)",
+        "en": "Animated Post 02 — B&W Manga + Blob Difference Glitch (1920×1080)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/post_2.mp4",
+      "poster": "media/stages/jensen-interceptor/post_2.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Post Animado 03 — Revista Retro + Deformación & Blob Tracking (1920×1080)",
+        "en": "Animated Post 03 — Retro Magazine + Wave Distortion & Blob Tracking (1920×1080)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/touchdesigner/magazine-fx/preview.mp4",
+      "poster": "media/touchdesigner/magazine-fx/poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Pipeline TouchDesigner — Magazine FX corriendo en tiempo real",
+        "en": "TouchDesigner Pipeline — Magazine FX running live in real time"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/touchdesigner/magazine-fx/td_flow_nodes.jpg",
+      "poster": "media/touchdesigner/magazine-fx/td_flow_nodes.jpg",
+      "w": 1600,
+      "h": 900,
+      "caption": {
+        "es": "Flujo Nodal TouchDesigner — Red Magazine FX y Panel de Controles",
+        "en": "TouchDesigner Node Flow — Magazine FX Network & Custom Controls"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/touchdesigner/magazine-fx/td_flow_spout.jpg",
+      "poster": "media/touchdesigner/magazine-fx/td_flow_spout.jpg",
+      "w": 1600,
+      "h": 900,
+      "caption": {
+        "es": "Integración Spout → Resolume Arena (TD_Magazine_Set · 1920×1080 @ 60fps)",
+        "en": "Spout → Resolume Arena Bridge (TD_Magazine_Set · 1920×1080 @ 60fps)"
+      }
+    }
+  ],
+  "pixelmap": {
+    "rig": "widescreen",
+    "label": "SINGLE-LED-16:9",
+    "canvas": [
+      1920,
+      1080
+    ],
+    "width": 9.6,
+    "cabinet": 160,
+    "bpm": 138,
+    "hardware": "Resolume Arena + TouchDesigner Spout · 1920×1080 (16:9)",
+    "slices": [
+      {
+        "name": {
+          "es": "PANTALLA LED 16:9",
+          "en": "16:9 LED WALL"
+        },
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 1080,
+        "physical": "9.6m × 5.4m"
+      }
+    ],
+    "playlist": [
+      "media/stages/jensen-interceptor/post_instagram_111.mp4",
+      "media/stages/jensen-interceptor/jensen_custom.mp4",
+      "media/stages/jensen-interceptor/post_instagram_1.mp4",
+      "media/stages/jensen-interceptor/simodagga_custom.mp4",
+      "media/stages/jensen-interceptor/post_2.mp4"
+    ]
+  }
+}

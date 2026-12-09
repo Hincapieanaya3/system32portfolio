@@ -8,7 +8,7 @@ import { beat } from '../ui/beat.js';
 import { scramble } from '../ui/fx.js';
 import { ico } from '../ui/icons.js';
 
-const RIG_TAG = { square: '1:1 PXMAP', cross: 'CROSS', multi: '4 SCREENS', curved: 'CURVED', festival: 'FESTIVAL' };
+const RIG_TAG = { widescreen: '16:9 HD', square: '1:1 PXMAP', cross: 'CROSS', multi: '4 SCREENS', curved: 'CURVED', festival: 'FESTIVAL' };
 
 export function renderStageWorld(app) {
   const w = worldOf('stage');

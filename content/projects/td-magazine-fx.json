@@ -1,0 +1,87 @@
+{
+  "id": "td-magazine-fx",
+  "world": "vr",
+  "order": 200,
+  "title": "TD MAGAZINE FX — GENERATIVE ENGINE",
+  "year": "2026",
+  "role": {
+    "es": "Arquitectura Nodal TouchDesigner & GLSL",
+    "en": "TouchDesigner Node Architecture & GLSL"
+  },
+  "tools": [
+    "TouchDesigner",
+    "GLSL Datamosh",
+    "Blob Tracking",
+    "Spout → Resolume",
+    "Custom UI Controls"
+  ],
+  "summary": {
+    "es": "Sistema generativo en tiempo real construido en TouchDesigner para el set visual de Jensen Interceptor. Automatiza lectura de revistas retro en doble página (spread), deformación por ondas, datamosh GLSL, detección por Blob Difference con retículas y puente Spout a Resolume Arena en 1920×1080 @ 60fps.",
+    "en": "Real-time generative visual engine built in TouchDesigner for the Jensen Interceptor live set. Automates retro magazine double-page spreads, wave distortion, GLSL datamosh feedback, Blob Difference crosshair tracking, and a 1920×1080 @ 60fps Spout bridge straight into Resolume Arena."
+  },
+  "poster": "media/touchdesigner/magazine-fx/poster.jpg",
+  "preview": "media/touchdesigner/magazine-fx/preview.mp4",
+  "w": 1280,
+  "h": 720,
+  "color": "#4df5c1",
+  "nodeType": "TOP_GLSL",
+  "liveSet": null,
+  "gallery": [
+    {
+      "type": "video",
+      "src": "media/touchdesigner/magazine-fx/preview.mp4",
+      "poster": "media/touchdesigner/magazine-fx/poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Operación en vivo — Patch Magazine FX (Deformación, Datamosh GLSL y Spread)",
+        "en": "Live Operation — Magazine FX Patch (Wave Distortion, GLSL Datamosh & Spread)"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/touchdesigner/magazine-fx/td_flow_nodes.jpg",
+      "poster": "media/touchdesigner/magazine-fx/td_flow_nodes.jpg",
+      "w": 1600,
+      "h": 900,
+      "caption": {
+        "es": "Red Nodal Completa — Folder DAT, MovieFileIn, GLSL Feedback y Base CONTROLS",
+        "en": "Full Node Network — Folder DAT, MovieFileIn, GLSL Feedback & Base CONTROLS"
+      }
+    },
+    {
+      "type": "image",
+      "src": "media/touchdesigner/magazine-fx/td_flow_spout.jpg",
+      "poster": "media/touchdesigner/magazine-fx/td_flow_spout.jpg",
+      "w": 1600,
+      "h": 900,
+      "caption": {
+        "es": "Versión 2.0 — Blob Difference Tracking + Spout para Resolume (TD_Magazine_Set)",
+        "en": "Version 2.0 — Blob Difference Tracking + Spout Output to Resolume (TD_Magazine_Set)"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/post_instagram_111.mp4",
+      "poster": "media/stages/jensen-interceptor/post_instagram_111.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Salida Generada 01 — Animedia 1992 Spread + Blob Difference",
+        "en": "Generated Output 01 — Animedia 1992 Spread + Blob Difference"
+      }
+    },
+    {
+      "type": "video",
+      "src": "media/stages/jensen-interceptor/post_2.mp4",
+      "poster": "media/stages/jensen-interceptor/post_2.poster.jpg",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "es": "Salida Generada 02 — Revista Retro + Deformación & Blob Tracking",
+        "en": "Generated Output 02 — Retro Magazine + Wave Distortion & Blob Tracking"
+      }
+    }
+  ],
+  "pixelmap": null
+}

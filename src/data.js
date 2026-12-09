@@ -70,7 +70,7 @@ const UI = {
   liveSet: { es: 'Ver set en vivo', en: 'Watch live set' },
   available: { es: 'Disponible para shows, giras y proyectos', en: 'Available for shows, tours and projects' },
   contact: { es: 'Contacto', en: 'Contact' },
-  contactBig: { es: '¿Hacemos<br>que la pantalla <em>suene</em>?', en: 'Let’s make<br>the screen <em>sing</em>.' },
+  contactBig: { es: 'Creemos algo<br><em>juntos</em>.', en: 'Let’s create<br>something <em>together</em>.' },
   backTop: { es: 'Volver arriba ↑', en: 'Back to top ↑' },
   all: { es: 'Todo', en: 'All' },
   downloadCv: { es: 'Descargar PDF', en: 'Download PDF' },
