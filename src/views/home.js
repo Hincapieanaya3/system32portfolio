@@ -11,7 +11,7 @@ export function renderGate(app) {
   const roles = site.roleLine.split('·').map((s) => s.trim());
   el.innerHTML = `
   <section class="hero" aria-label="SYSTEM32">
-    <div class="hero-gl" data-cursor="CLIC"></div>
+    <div class="hero-gl" data-cursor="CLICK"></div>
     <h1 class="sr-only">${site.alias} — ${site.name}</h1>
     <div class="hero-ui">
       <div class="hero-id" data-reveal>
@@ -182,6 +182,7 @@ export function contactBlock() {
     <h2 class="contact-big" data-reveal data-fit="125">${t('contactBig')}</h2>
     <div class="contact-links">
       <a href="mailto:${site.email}" data-magnetic="0.25" data-scramble data-cursor="MAIL">${ico('mail', 16)}<span class="scr">${site.email}</span></a>
+      <button type="button" class="contact-copy mono" data-copy-email="${site.email}" aria-label="${tr({ es: 'Copiar correo electrónico', en: 'Copy email address' })}">${tr({ es: 'Copiar correo', en: 'Copy email' })}</button>
       <a href="${site.linkedin}" target="_blank" rel="noopener" data-magnetic="0.25" data-scramble data-cursor="IN ↗"><span class="scr">LinkedIn</span>${ico('external', 14)}</a>
       <a href="${site.instagram}" target="_blank" rel="noopener" data-magnetic="0.25" data-scramble data-cursor="IG ↗"><span class="scr">Instagram</span>${ico('external', 14)}</a>
       <a href="${site.behance}" target="_blank" rel="noopener" data-magnetic="0.25" data-scramble data-cursor="BE ↗"><span class="scr">Behance</span>${ico('external', 14)}</a>
@@ -196,6 +197,21 @@ export function contactBlock() {
 
 export function bindContact(el) {
   el.querySelector('.to-top')?.addEventListener('click', () => lenis.scrollTo(0, { duration: 1.6 }));
+  el.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.copyEmail;
+      const target = btn.querySelector('span') || btn;
+      const orig = target.textContent;
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.classList.add('copied');
+        target.textContent = tr({ es: 'Copiado ✓', en: 'Copied ✓' });
+        setTimeout(() => { btn.classList.remove('copied'); target.textContent = orig; }, 2000);
+      } catch {
+        location.href = `mailto:${email}`;
+      }
+    });
+  });
 }
 
 export { isImg };

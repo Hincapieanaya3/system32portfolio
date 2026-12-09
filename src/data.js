@@ -14,18 +14,15 @@ export { site, worlds, resume, games };
 export const worldOf = (id) => worlds.find((w) => w.id === id);
 export const projectsOf = (worldId) => projects.filter((p) => p.world === worldId);
 
-// ---------------- idioma
-let lang = 'es';
-try { lang = localStorage.getItem('s32-lang') || (navigator.language || 'es').slice(0, 2); } catch { /* sin storage */ }
-if (!['es', 'en'].includes(lang)) lang = 'en';
+// ---------------- idioma (siempre arranca en inglés; el usuario puede cambiar a ES en la barra)
+let lang = 'en';
 document.documentElement.lang = lang;
 const langListeners = new Set();
 export const getLang = () => lang;
 export function setLang(l) {
-  if (l === lang) return;
+  if (l === lang || !['es', 'en'].includes(l)) return;
   lang = l;
   document.documentElement.lang = l;
-  try { localStorage.setItem('s32-lang', l); } catch { /* sin storage */ }
   langListeners.forEach((f) => f(l));
 }
 export const onLang = (f) => (langListeners.add(f), () => langListeners.delete(f));

@@ -2,8 +2,8 @@
   --bg: #070708;
   --bg-2: #0e0e10;
   --fg: #edebe6;
-  --dim: #8a8780;
-  --line: rgba(237, 235, 230, 0.13);
+  --dim: #9e9b93;
+  --line: rgba(237, 235, 230, 0.14);
   --accent: #ff4a1c;
   --c-visuales: #ff4a1c;
   --c-motion: #b69cff;
@@ -32,6 +32,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 img, video, canvas { display: block; max-width: 100%; }
 ::selection { background: var(--accent); color: #000; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link {
+  position: fixed; top: -100px; left: var(--gut); z-index: 1200;
+  padding: 10px 16px; background: var(--fg); color: var(--bg);
+  border-radius: 6px; font-weight: 600; transition: top 0.18s var(--ease);
+}
+.skip-link:focus { top: 14px; }
+.scroll-bar {
+  position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 60;
+  background: var(--accent); transform-origin: 0 50%; transform: scaleX(0);
+  pointer-events: none; opacity: 0; transition: opacity 0.25s;
+}
+.scroll-bar.on { opacity: 0.92; }
+.pill:active, .hero-enter:active, .contact-links a:active { transform: translateY(1px) scale(0.985); }
 .mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .dim { color: var(--dim); }
 .small { font-size: 13px; }

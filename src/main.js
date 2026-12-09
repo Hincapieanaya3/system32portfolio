@@ -1,6 +1,7 @@
 import './style.css';
 import './worlds.css';
 import './iconography.css';
+import './cv.css';
 import { site, projects, worlds, worldOf, t, tr, pad, getLang, setLang, onLang } from './data.js';
 import { ico } from './ui/icons.js';
 import { initCursor } from './ui/cursor.js';
@@ -76,10 +77,16 @@ function tickClock() { const c = hud.querySelector('.hud-clock b'); if (c) c.tex
 setInterval(tickClock, 1000);
 
 let lastY = 0;
-lenis.on('scroll', ({ scroll }) => {
+const scrollBar = document.getElementById('scroll-bar');
+lenis.on('scroll', ({ scroll, limit }) => {
   const free = document.body.classList.contains('is-world');
   hud.classList.toggle('hud--hide', !free && scroll > 200 && scroll > lastY);
   hud.classList.toggle('hud--solid', scroll > 40);
+  if (scrollBar) {
+    const show = !free && !document.body.classList.contains('is-gate') && limit > 80;
+    scrollBar.classList.toggle('on', show && scroll > 8);
+    scrollBar.style.transform = `scaleX(${show ? Math.min(1, Math.max(0, scroll / limit)) : 0})`;
+  }
   lastY = scroll;
 });
 
